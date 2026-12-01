@@ -1,0 +1,7 @@
+# Ignore huge raw PPTX, extracted PPTX media (381MB), and build/dependency artifacts
+*.pptx
+app/public/media/
+app/node_modules/
+app/dist/
+.DS_Store
+Thumbs.db
