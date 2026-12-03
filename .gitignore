@@ -1,5 +1,6 @@
-# Ignore huge raw PPTX, extracted PPTX media (381MB), and build/dependency artifacts
+# Ignore huge raw PPTX, extracted PPTX media (381MB), merged audio (182MB), and build/dependency artifacts
 *.pptx
+音乐中考总资料_全集带语音讲解.mp3
 app/public/media/
 app/node_modules/
 app/dist/
