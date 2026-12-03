@@ -2,6 +2,8 @@
 *.pptx
 音乐中考总资料_全集带语音讲解.mp3
 音乐中考总资料_考前精简版.mp3
+__pycache__/
+*.pyc
 app/public/media/
 app/node_modules/
 app/dist/
