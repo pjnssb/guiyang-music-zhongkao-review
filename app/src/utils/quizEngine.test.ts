@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { INSTRUMENTS, TRACKS } from '../data/catalog';
+import { BEAT_METAS, BEAT_TRACKS } from '../data/beats';
 import { QUESTIONS } from '../data/questions';
 import { computeGrade, generateGuiyangMockExam, prepareQuestion } from './quizEngine';
 
@@ -49,6 +50,25 @@ describe('Media & Asset Integrity', () => {
           expect(fs.existsSync(path.join(publicDir, opt.image))).toBe(true);
         }
       }
+    }
+  });
+
+  it('all beat tracks exist in public/ and cover 2/4, 3/4, 4/4 only', () => {
+    expect(BEAT_TRACKS.length).toBeGreaterThanOrEqual(24);
+    expect(BEAT_METAS.map((m) => m.id)).toEqual(['2/4', '3/4', '4/4']);
+    const seenIds = new Set<string>();
+    const coveredBeats = new Set<string>();
+    for (const tr of BEAT_TRACKS) {
+      expect(seenIds.has(tr.id)).toBe(false);
+      seenIds.add(tr.id);
+      coveredBeats.add(tr.beat);
+      expect(fs.existsSync(path.join(publicDir, tr.audioUrl))).toBe(true);
+      if (tr.scoreImage) {
+        expect(fs.existsSync(path.join(publicDir, tr.scoreImage))).toBe(true);
+      }
+    }
+    for (const meta of BEAT_METAS) {
+      expect(coveredBeats.has(meta.id)).toBe(true);
     }
   });
 });

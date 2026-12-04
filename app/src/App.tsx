@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Headphones, GraduationCap, Music, Sparkles } from 'lucide-react';
+import { Headphones, GraduationCap, Music, Sparkles, Activity } from 'lucide-react';
 import { ListenMode } from './components/ListenMode';
+import { BeatMode } from './components/BeatMode';
 import { PracticeMode } from './components/PracticeMode';
 import { MockExamResult } from './types';
 import { loadProgress, saveProgress } from './utils/quizEngine';
 import { INSTRUMENTS, TRACKS } from './data/catalog';
 import { QUESTIONS } from './data/questions';
 
-type TopTab = 'listen' | 'practice';
+type TopTab = 'listen' | 'beat' | 'practice';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TopTab>('listen');
@@ -78,6 +79,14 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
+              className={`main-tab ${tab === 'beat' ? 'active' : ''}`}
+              onClick={() => setTab('beat')}
+            >
+              <Activity size={17} />
+              <span>听节拍专题</span>
+            </button>
+            <button
+              type="button"
               className={`main-tab ${tab === 'practice' ? 'active' : ''}`}
               onClick={() => setTab('practice')}
             >
@@ -96,6 +105,8 @@ export const App: React.FC = () => {
       <main className="main-content">
         {tab === 'listen' ? (
           <ListenMode />
+        ) : tab === 'beat' ? (
+          <BeatMode />
         ) : (
           <PracticeMode
             wrongIds={wrongIds}
