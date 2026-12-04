@@ -11,3 +11,4 @@ app/dist/
 Thumbs.db
 ~$*.doc
 ~$*.docx
+*.zip
