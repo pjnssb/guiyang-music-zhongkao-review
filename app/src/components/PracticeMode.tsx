@@ -22,6 +22,7 @@ import { MockExamResult, Question, QuestionCategory } from '../types';
 import {
   computeGrade,
   generateGuiyangMockExam,
+  generateSchoolMockExam,
   prepareQuestion,
   shuffleArray,
 } from '../utils/quizEngine';
@@ -41,15 +42,15 @@ const CATEGORY_CARDS: Array<{
   desc: string;
   tag: string;
 }> = [
-  { id: 'instrument_image', title: '听音辨乐器（选图片）', desc: '播放乐器音色或代表片段，从4张乐器实拍图中选出正确答案', tag: '图片题' },
-  { id: 'instrument_text', title: '听音辨乐器（文字/分类）', desc: '考查中西乐器名称、分组（吹管/拉弦/弹拨/木管/铜管等）与代表作', tag: '文字题' },
-  { id: 'rhythm_score', title: '听节奏选乐谱', desc: '播放 2/4、3/4、4/4、6/8 拍节奏敲击，选出吻合的节奏乐谱', tag: '看图识谱' },
-  { id: 'melody_score', title: '听主题旋律选简谱', desc: '听名曲主题片段，在四张简谱图片中选出完全匹配的一项', tag: '看图识谱' },
-  { id: 'beat', title: '听节拍与强弱规律', desc: '听辨 2/4、3/4、3/8、4/4、6/8 拍号及其强弱规律与代表曲目', tag: '节拍专项' },
-  { id: 'opera', title: '戏曲剧种与京剧行当', desc: '京剧/豫剧/昆曲/黄梅戏/越剧/评剧/秦腔与生旦净丑行当', tag: '戏曲' },
-  { id: 'folk', title: '民歌与贵州非遗特色', desc: '汉族山歌/小调/号子，蒙古/维吾尔/藏族及贵州苗族飞歌/侗族大歌', tag: '地方重点' },
-  { id: 'genre_form', title: '体裁与演唱演奏形式', desc: '丝竹/波尔卡/进行曲/圆舞曲，合唱/轮唱/重唱/管乐/民乐合奏', tag: '综合听辨' },
-  { id: 'theory_composer', title: '乐理记号、手法与作曲家', desc: '顿音/装饰音/反复记号，鱼咬尾/模进/同头换尾，乐句数与作曲家', tag: '高频考点' },
+  { id: 'instrument_image', title: '听音辨乐器 & 演奏画面', desc: '全盲听不剧透曲名，结合实拍乐器图与演奏画面选出正确答案', tag: '图片题' },
+  { id: 'instrument_text', title: '看谱听音辨乐器 & 分组', desc: '看无标题简谱片段听音选主奏乐器，以及西洋/民族乐器组别辨析', tag: '看谱/文字' },
+  { id: 'rhythm_score', title: '听节奏补全小节 & 选节奏谱', desc: '包含“补全括号缺失小节”与“听节奏选四选一节奏谱”两类真卷视谱题', tag: '音乐实践' },
+  { id: 'melody_score', title: '听旋律选简谱 & 舞台/影视图', desc: '盲听片段选出吻合的简谱，以及匹配舞台剧照与经典影视剧照', tag: '识谱/画面' },
+  { id: 'beat', title: '听节拍与强弱规律', desc: '盲听不提示歌名，辨别 2/4、3/4、4/4 拍号及其强弱规律', tag: '节拍专项' },
+  { id: 'opera', title: '戏曲四连听排序 & 行当盲听', desc: '含连续听四个戏曲片段选剧种顺序，及单段剧种/京剧行当盲听', tag: '戏曲专项' },
+  { id: 'folk', title: '民歌情境题 & 西南非遗盲听', desc: '含生活情境阅读题（“清泉般闪光的音乐”等）及中外民歌盲听', tag: '情境/非遗' },
+  { id: 'genre_form', title: '体裁判断、表演与演唱形式', desc: '对标真卷第3/4/5/12/16题：体裁概念盲听、民间器乐体裁、表演/演唱形式', tag: '综合听辨' },
+  { id: 'theory_composer', title: '乐句数、创作手法、装饰/变音记号', desc: '对标真卷第6-10/13题：盲听数乐句、无剧透简谱辨创作手法与记号、作曲家', tag: '高频考点' },
 ];
 
 type SessionMode = 'lobby' | 'practice' | 'mock' | 'mock_review';
@@ -185,10 +186,23 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
   const startMockExam = () => {
     const exam = generateGuiyangMockExam(QUESTIONS);
     setQuestions(exam);
-    setSessionTitle('贵阳中考音乐 · 全真模拟机考');
+    setSessionTitle('贵阳中考音乐 · 10题全真模拟');
     setAnswers({});
     setCurrentIdx(0);
     setTimeLeft(600);
+    setMockStartTime(Date.now());
+    setLastMockResult(null);
+    setMode('mock');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const startSchoolMockExam = () => {
+    const exam = generateSchoolMockExam(QUESTIONS);
+    setQuestions(exam);
+    setSessionTitle('校考真卷同款 · 20题全真模拟（12.3卷型）');
+    setAnswers({});
+    setCurrentIdx(0);
+    setTimeLeft(1200);
     setMockStartTime(Date.now());
     setLastMockResult(null);
     setMode('mock');
@@ -257,14 +271,17 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
         {/* Hero Mock Exam Banner */}
         <div className="mock-hero-card">
           <div className="mock-hero-text">
-            <div className="pill-accent">贵阳中考上机考试标准</div>
-            <h2>贵阳中考音乐 · 10题全真模拟考场</h2>
+            <div className="pill-accent">对标贵阳一实中 12.3 素养测试卷 + 中考上机标准</div>
+            <h2>全盲听不剧透 · 真卷同款模拟考场</h2>
             <p>
-              每次随机抽取 <strong>10 道单项选择题</strong>（覆盖乐器看图听辨、节拍强弱、听节奏/简谱识谱、戏曲行当、贵州及中外民歌、体裁形式与作曲家），支持计时作答与 <strong>A / B / C / D</strong> 等级评定。
+              全部题目已按校考真卷重构：<strong>题干不透歌名、图片不漏答案</strong>，涵盖演奏画面选图、看谱辨乐器、戏曲四连听排序、剧照/影视匹配、情境材料题及“听节奏补全括号小节”。
             </p>
             <div className="mock-hero-actions">
-              <button type="button" className="primary-btn large" onClick={startMockExam}>
-                <Award size={18} /> 开始 10 题全真模拟考
+              <button type="button" className="primary-btn large" onClick={startSchoolMockExam}>
+                <Award size={18} /> 20 题校考同款模拟卷
+              </button>
+              <button type="button" className="secondary-btn large" onClick={startMockExam}>
+                10 题贵阳机考模拟
               </button>
               <button
                 type="button"
@@ -467,7 +484,11 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
               秒。点击下方题号可逐题回听音频与查看详细解析。
             </p>
           </div>
-          <button type="button" className="primary-btn" onClick={startMockExam}>
+          <button
+            type="button"
+            className="primary-btn"
+            onClick={lastMockResult.total === 20 ? startSchoolMockExam : startMockExam}
+          >
             再考一套
           </button>
         </div>

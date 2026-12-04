@@ -4,7 +4,7 @@ import path from 'node:path';
 import { INSTRUMENTS, TRACKS } from '../data/catalog';
 import { BEAT_METAS, BEAT_TRACKS } from '../data/beats';
 import { QUESTIONS } from '../data/questions';
-import { computeGrade, generateGuiyangMockExam, prepareQuestion } from './quizEngine';
+import { computeGrade, generateGuiyangMockExam, generateSchoolMockExam, prepareQuestion } from './quizEngine';
 
 const publicDir = path.resolve(__dirname, '../../public');
 
@@ -75,7 +75,7 @@ describe('Media & Asset Integrity', () => {
 
 describe('Quiz Engine', () => {
   it('prepareQuestion preserves answerId and re-labels positional placeholders', () => {
-    const rhythmQ = QUESTIONS.find((q) => q.category === 'rhythm_score')!;
+    const rhythmQ = QUESTIONS.find((q) => q.category === 'rhythm_score' && q.kind === 'image')!;
     const prepared = prepareQuestion(rhythmQ, () => 0.123);
     expect(prepared.options.map((o) => o.id)).toContain(prepared.answerId);
     expect(prepared.options.map((o) => o.label)).toEqual(['选项 A', '选项 B', '选项 C', '选项 D']);
@@ -89,6 +89,17 @@ describe('Quiz Engine', () => {
     expect(exam.filter((q) => q.category === 'instrument_image')).toHaveLength(2);
     expect(exam.filter((q) => q.category === 'rhythm_score')).toHaveLength(1);
     expect(exam.filter((q) => q.category === 'melody_score')).toHaveLength(1);
+  });
+
+  it('generateSchoolMockExam returns 20 unique school-style questions including blank rhythm and 4-clip opera', () => {
+    const exam = generateSchoolMockExam(QUESTIONS, () => 0.37);
+    expect(exam).toHaveLength(20);
+    const ids = new Set(exam.map((q) => q.id));
+    expect(ids.size).toBe(20);
+    expect(exam[0].id.startsWith('qi-scene-')).toBe(true);
+    expect(exam[1].id.startsWith('qt-score-')).toBe(true);
+    expect(exam[10].id.startsWith('qo-seq-')).toBe(true);
+    expect(exam[18].id.startsWith('qr-blank-')).toBe(true);
   });
 
   it('computeGrade maps Guiyang A/B/C/D thresholds accurately', () => {
