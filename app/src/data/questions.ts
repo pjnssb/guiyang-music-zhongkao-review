@@ -93,7 +93,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音辨乐器（演奏画面）',
     kind: 'image',
     prompt: '聆听音乐片段，判断其演奏的画面最符合哪张图：',
-    audioUrl: '/media/media22.mp3',
+    audioUrl: '/exam/bianzhong_zhuzhici.mp3',
     hideImageLabels: true,
     options: SCENE_OPTIONS,
     answerId: 'bianzhong',
@@ -147,7 +147,7 @@ export const QUESTIONS: Question[] = [
   ),
   makeInstImageQ(
     'qi-6',
-    '/media/media150.mp3',
+    '/exam/inst_banhu_qinqiang.mp3',
     'banhu',
     ['erhu', 'gaohu', 'guzheng'],
     '聆听音乐片段，判断主奏该乐曲的乐器图片是：',
@@ -201,7 +201,7 @@ export const QUESTIONS: Question[] = [
   ),
   makeInstImageQ(
     'qi-12',
-    '/media/media154.mp3',
+    '/exam/inst_clarinet_d.mp3',
     'clarinet',
     ['oboe', 'flute', 'english_horn'],
     '聆听音乐片段，判断主奏该主题的西洋乐器图片是：',
@@ -219,7 +219,7 @@ export const QUESTIONS: Question[] = [
   ),
   makeInstImageQ(
     'qi-14',
-    '/media/media152.mp3',
+    '/exam/inst_englishhorn_a.mp3',
     'english_horn',
     ['oboe', 'clarinet', 'french_horn'],
     '聆听音乐片段，判断主奏该抒情主题的乐器图片是：',
@@ -308,7 +308,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音看谱辨乐器（对标真卷第2题）',
     kind: 'text',
     prompt: '聆听音乐片段，判断以下乐谱由什么乐器演奏：',
-    audioUrl: '/media/media152.mp3',
+    audioUrl: '/exam/inst_englishhorn_a.mp3',
     promptImage: '/exam/score_englishhorn_notitle.png',
     options: [
       { id: 'a', label: '英国管' },
@@ -326,7 +326,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音看谱辨乐器（对标真卷第2题）',
     kind: 'text',
     prompt: '聆听音乐片段，判断以下乐谱由什么乐器演奏：',
-    audioUrl: '/media/media154.mp3',
+    audioUrl: '/exam/inst_clarinet_d.mp3',
     promptImage: '/exam/score_clarinet_notitle.png',
     options: [
       { id: 'a', label: '单簧管' },
@@ -397,7 +397,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音辨乐器（文字/分类）',
     kind: 'text',
     prompt: '聆听音乐片段，判断演奏该片段的是哪个管弦乐器组：',
-    audioUrl: '/media/media156.mp3',
+    audioUrl: '/exam/inst_strings_demo.mp3',
     options: [
       { id: 'a', label: '弦乐组（小提琴、中提琴、大提琴、低音提琴）' },
       { id: 'b', label: '木管组（长笛、双簧管、单簧管、大管）' },
@@ -414,7 +414,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音辨乐器（文字/分类）',
     kind: 'text',
     prompt: '聆听音乐片段，判断以下旋律由哪件民族拉弦乐器主奏：',
-    audioUrl: '/media/media150.mp3',
+    audioUrl: '/exam/inst_banhu_qinqiang.mp3',
     options: [
       { id: 'a', label: '板胡' },
       { id: 'b', label: '二胡' },
@@ -761,7 +761,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听旋律选画面（对标真卷第14题）',
     kind: 'image',
     prompt: '聆听旋律片段，选择与之匹配的舞台画面图片：',
-    audioUrl: '/media/media5.mp3',
+    audioUrl: '/exam/opera_kunqu_md.mp3',
     hideImageLabels: true,
     options: [
       { id: 'kunqu', label: '中国古典戏曲舞台剧照', image: '/exam/stage_kunqu.png' },
@@ -797,7 +797,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听音乐选影视图片（对标真卷第15题）',
     kind: 'image',
     prompt: '聆听音乐片段，选择与之匹配的影视图片：',
-    audioUrl: '/media/media28.mp3',
+    audioUrl: '/exam/movie_wangningmei.mp3',
     hideImageLabels: true,
     options: [
       { id: 'hongloumeng', label: '《红楼梦》影视剧照', image: '/exam/movie_hongloumeng.jpg' },
@@ -1173,7 +1173,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断它属于中国哪个传统戏曲剧种：',
-    audioUrl: '/media/media1.mp3',
+    audioUrl: '/exam/opera_jingju_mgy.mp3',
     options: [
       { id: 'a', label: '京剧' },
       { id: 'b', label: '黄梅戏' },
@@ -1190,7 +1190,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断它属于中国哪个地方剧种：',
-    audioUrl: '/media/media3.mp3',
+    audioUrl: '/exam/opera_yuju_hml.mp3',
     options: [
       { id: 'a', label: '豫剧' },
       { id: 'b', label: '越剧' },
@@ -1207,7 +1207,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断这一被誉为“百戏之祖”的剧种是：',
-    audioUrl: '/media/media5.mp3',
+    audioUrl: '/exam/opera_kunqu_md.mp3',
     options: [
       { id: 'a', label: '昆曲' },
       { id: 'b', label: '评剧' },
@@ -1224,7 +1224,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断它属于哪个流行于江南地区的剧种：',
-    audioUrl: '/media/media7.mp3',
+    audioUrl: '/exam/opera_yueju_hlm.mp3',
     options: [
       { id: 'a', label: '越剧' },
       { id: 'b', label: '黄梅戏' },
@@ -1241,7 +1241,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断它所属的剧种是：',
-    audioUrl: '/media/media16.mp3',
+    audioUrl: '/exam/opera_huangmei_txp.mp3',
     options: [
       { id: 'a', label: '黄梅戏' },
       { id: 'b', label: '昆曲' },
@@ -1258,7 +1258,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听戏曲片段，判断它属于我国西北地区的哪个剧种：',
-    audioUrl: '/media/media10.mp3',
+    audioUrl: '/exam/opera_qinqiang_snjz.mp3',
     options: [
       { id: 'a', label: '秦腔' },
       { id: 'b', label: '评剧' },
@@ -1275,7 +1275,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '戏曲剧种与行当',
     kind: 'text',
     prompt: '聆听京剧唱段，判断该唱腔属于京剧“生旦净丑”中的哪一行当：',
-    audioUrl: '/media/media13.mp3',
+    audioUrl: '/exam/opera_jing_baogong.mp3',
     options: [
       { id: 'a', label: '净（花脸）' },
       { id: 'b', label: '老生' },
@@ -1378,7 +1378,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '民歌与西南非遗',
     kind: 'text',
     prompt: '聆听民歌片段，判断这首极具贵州地方特色的歌曲属于哪种体裁：',
-    audioUrl: '/media/media66.mp3',
+    audioUrl: '/exam/folk_miaofeige.mp3',
     options: [
       { id: 'a', label: '贵州苗族飞歌' },
       { id: 'b', label: '贵州侗族大歌' },
@@ -1395,7 +1395,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '民歌与西南非遗',
     kind: 'text',
     prompt: '聆听民歌片段，判断这种无伴奏、无指挥、多声部自然和声的世界非遗民歌是：',
-    audioUrl: '/media/media67.mp3',
+    audioUrl: '/exam/folk_dongzu_cuckoos.mp3',
     options: [
       { id: 'a', label: '侗族大歌' },
       { id: 'b', label: '苗族飞歌' },
@@ -1773,7 +1773,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '演唱形式辨析（对标真卷第12、16题）',
     kind: 'text',
     prompt: '演唱形式的变化可以使演唱的作品变得丰富多彩。请聆听音乐片段，判断作品属于什么演唱形式：',
-    audioUrl: '/media/media91.mp3',
+    audioUrl: '/exam/vocal_muge_acappella.mp3',
     options: [
       { id: 'a', label: '无伴奏合唱' },
       { id: 'b', label: '男声齐唱' },
@@ -1807,7 +1807,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '演唱形式辨析（对标真卷第12、16题）',
     kind: 'text',
     prompt: '演唱形式的变化可以使演唱的作品变得丰富多彩。请聆听音乐片段，判断作品属于什么演唱形式：',
-    audioUrl: '/media/media97.mp3',
+    audioUrl: '/exam/vocal_huazhierchong.mp3',
     options: [
       { id: 'a', label: '重唱' },
       { id: 'b', label: '齐唱' },
@@ -2166,7 +2166,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '变音记号辨析（对标真卷第13题）',
     kind: 'text',
     prompt: '聆听音乐片段，判断第二行第 3 小节音符“3”前面使用的变音记号：',
-    audioUrl: '/media/media66.mp3',
+    audioUrl: '/exam/folk_miaofeige.mp3',
     promptImage: '/exam/score_accidental_flat.jpg',
     options: [
       { id: 'a', label: '降记号（♭）' },
@@ -2220,7 +2220,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听曲辨作曲家',
     kind: 'text',
     prompt: '聆听音乐片段，判断这部经典作品的作曲家是：',
-    audioUrl: '/media/media186.mp3',
+    audioUrl: '/exam/composer_bluedanube.mp3',
     options: [
       { id: 'a', label: '约翰·施特劳斯（奥地利“圆舞曲之王”）' },
       { id: 'b', label: '柴可夫斯基（俄国）' },
@@ -2237,7 +2237,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '听曲辨作曲家',
     kind: 'text',
     prompt: '聆听音乐片段，判断这部作品的作曲家是：',
-    audioUrl: '/media/media188.mp3',
+    audioUrl: '/exam/composer_1812.mp3',
     options: [
       { id: 'a', label: '柴可夫斯基' },
       { id: 'b', label: '穆索尔斯基' },
