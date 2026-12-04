@@ -14,6 +14,7 @@ import {
 import { INSTRUMENTS, MODULES, TRACKS } from '../data/catalog';
 import { AudioTrack, ModuleId } from '../types';
 import { AudioBar, LoopMode, PlayableItem } from './AudioBar';
+import { assetUrl } from '../utils/assetUrl';
 
 export const ListenMode: React.FC = () => {
   const [activeModule, setActiveModule] = useState<ModuleId>('instrument');
@@ -217,7 +218,7 @@ export const ListenMode: React.FC = () => {
                       isRevealed && setLightbox({ title: `${inst.name}（${inst.family}）`, image: inst.image })
                     }
                   >
-                    <img src={inst.image} alt={isRevealed ? inst.name : '乐器图片'} loading="lazy" />
+                    <img src={assetUrl(inst.image)} alt={isRevealed ? inst.name : '乐器图片'} loading="lazy" />
                     <span className="inst-family-badge">
                       {isRevealed ? inst.family : '盲听辨音中'}
                     </span>
@@ -426,7 +427,7 @@ export const ListenMode: React.FC = () => {
               </button>
             </div>
             <div className="modal-img-wrap">
-              <img src={lightbox.image} alt={lightbox.title} />
+              <img src={assetUrl(lightbox.image)} alt={lightbox.title} />
             </div>
           </div>
         </div>

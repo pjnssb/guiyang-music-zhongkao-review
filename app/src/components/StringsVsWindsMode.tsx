@@ -28,6 +28,7 @@ import {
   SwInstrument,
 } from '../data/stringsVsWinds';
 import { shuffleArray } from '../utils/quizEngine';
+import { assetUrl } from '../utils/assetUrl';
 
 type SwSubTab = 'quiz' | 'compare' | 'atlas';
 type SwQuizMode = 'broad' | 'sub';
@@ -232,7 +233,7 @@ export const StringsVsWindsMode: React.FC = () => {
       return;
     }
     setPreviewKey(key);
-    el.src = url;
+    el.src = assetUrl(url);
     el.currentTime = 0;
     el.play()
       .then(() => setPreviewPlaying(true))
@@ -501,7 +502,7 @@ export const StringsVsWindsMode: React.FC = () => {
             <div className="beat-stage-card">
               <audio
                 ref={quizAudioRef}
-                src={currentAudioUrl}
+                src={assetUrl(currentAudioUrl)}
                 onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
                 onEnded={() => setIsPlaying(false)}
@@ -528,7 +529,7 @@ export const StringsVsWindsMode: React.FC = () => {
                 <div className="beat-player-top">
                   {isAnswered ? (
                     <img
-                      src={currentInst.image}
+                      src={assetUrl(currentInst.image)}
                       alt={currentInst.name}
                       className="sw-reveal-thumb"
                     />
@@ -786,7 +787,7 @@ export const StringsVsWindsMode: React.FC = () => {
                 return (
                   <div className="sw-pair-side">
                     <div className="sw-pair-img-wrap">
-                      <img src={inst.image} alt={inst.name} />
+                      <img src={assetUrl(inst.image)} alt={inst.name} />
                       <span className="sw-side-badge" style={{ backgroundColor: accent }}>
                         {sideTag}
                       </span>
@@ -885,7 +886,7 @@ export const StringsVsWindsMode: React.FC = () => {
                 const active = previewKey === k && previewPlaying;
                 return (
                   <div key={inst.id} className={`sw-atlas-card ${active ? 'playing' : ''}`}>
-                    <img src={inst.image} alt={inst.name} />
+                    <img src={assetUrl(inst.image)} alt={inst.name} />
                     <div className="sw-atlas-body">
                       <div className="sw-atlas-title">
                         <strong>{inst.name}</strong>
@@ -919,7 +920,7 @@ export const StringsVsWindsMode: React.FC = () => {
                 const active = previewKey === k && previewPlaying;
                 return (
                   <div key={inst.id} className={`sw-atlas-card ${active ? 'playing' : ''}`}>
-                    <img src={inst.image} alt={inst.name} />
+                    <img src={assetUrl(inst.image)} alt={inst.name} />
                     <div className="sw-atlas-body">
                       <div className="sw-atlas-title">
                         <strong>{inst.name}</strong>

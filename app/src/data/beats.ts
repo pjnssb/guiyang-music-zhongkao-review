@@ -258,7 +258,7 @@ export const BEAT_TRACKS: BeatTrack[] = [
     id: 'bt-34-7',
     title: '《第二圆舞曲》',
     beat: '3/4',
-    audioUrl: '/media/audio2.wav',
+    audioUrl: '/media/audio2.mp3',
     composerOrSource: '肖斯塔科维奇（苏联）',
     genreTag: '管弦乐圆舞曲',
     hint: '低音管与弦乐奏出“咚—嚓—嚓”的优雅三拍伴奏。',

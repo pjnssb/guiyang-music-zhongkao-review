@@ -12,6 +12,7 @@ import {
   Volume2,
   Image as ImageIcon,
 } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 
 export interface PlayableItem {
   id: string;
@@ -116,7 +117,7 @@ export const AudioBar: React.FC<AudioBarProps> = ({
     <div className="audio-bar">
       <audio
         ref={audioRef}
-        src={current.audioUrl}
+        src={assetUrl(current.audioUrl)}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onEnded={handleEnded}

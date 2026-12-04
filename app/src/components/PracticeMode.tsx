@@ -18,6 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { QUESTIONS } from '../data/questions';
+import { assetUrl } from '../utils/assetUrl';
 import { MockExamResult, Question, QuestionCategory } from '../types';
 import {
   computeGrade,
@@ -533,7 +534,7 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
           <div className="inline-audio-box">
             <audio
               ref={audioRef}
-              src={currentQ.audioUrl}
+              src={assetUrl(currentQ.audioUrl)}
               onTimeUpdate={(e) => setAudioProgress(e.currentTarget.currentTime)}
               onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
               onEnded={() => setIsPlaying(false)}
@@ -575,7 +576,7 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
         {/* Optional Prompt Notation/Diagram Image */}
         {currentQ.promptImage && (
           <div className="prompt-image-box">
-            <img src={currentQ.promptImage} alt="考题谱例图片" />
+            <img src={assetUrl(currentQ.promptImage)} alt="考题谱例图片" />
           </div>
         )}
 
@@ -607,7 +608,7 @@ export const PracticeMode: React.FC<PracticeModeProps> = ({
                 >
                   <div className="opt-badge-corner">{letter}</div>
                   <div className="opt-img-frame">
-                    <img src={opt.image} alt={shouldShowName ? opt.label : `选项 ${letter}`} />
+                    <img src={assetUrl(opt.image || '')} alt={shouldShowName ? opt.label : `选项 ${letter}`} />
                   </div>
                   <div className="opt-img-caption">
                     {shouldShowName ? (

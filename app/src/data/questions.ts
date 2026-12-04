@@ -2058,7 +2058,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '装饰音与音乐记号（对标真卷第10题）',
     kind: 'text',
     prompt: '聆听音乐片段，判断乐谱第二乐句“3̇”后面斜向右下小记号属于什么装饰音：',
-    audioUrl: '/media/audio4.wav',
+    audioUrl: '/media/audio4.mp3',
     promptImage: '/exam/score_xiahuayin_notitle.png',
     options: [
       { id: 'a', label: '下滑音' },
@@ -2148,7 +2148,7 @@ export const QUESTIONS: Question[] = [
     categoryLabel: '装饰音与音乐记号（对标真卷第10题）',
     kind: 'text',
     prompt: '聆听音乐片段，判断乐谱中音符上方“>”记号的名称：',
-    audioUrl: '/media/audio3.wav',
+    audioUrl: '/media/audio3.mp3',
     promptImage: '/exam/score_jundui_notitle.png',
     options: [
       { id: 'a', label: '重音记号' },

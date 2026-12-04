@@ -6,6 +6,7 @@ import { BEAT_METAS, BEAT_TRACKS } from '../data/beats';
 import { CONFUSABLE_PAIRS, ENSEMBLE_GROUP_SAMPLES, SW_BY_ID, SW_INSTRUMENTS } from '../data/stringsVsWinds';
 import { QUESTIONS } from '../data/questions';
 import { computeGrade, generateGuiyangMockExam, generateSchoolMockExam, prepareQuestion } from './quizEngine';
+import { assetUrl } from './assetUrl';
 
 const publicDir = path.resolve(__dirname, '../../public');
 
@@ -129,5 +130,14 @@ describe('Quiz Engine', () => {
     expect(computeGrade(7, 10)).toBe('B');
     expect(computeGrade(6, 10)).toBe('C');
     expect(computeGrade(5, 10)).toBe('D');
+  });
+
+  it('assetUrl resolves root-relative paths against custom GitHub Pages base', () => {
+    expect(assetUrl('/media/foo.mp3', '/')).toBe('/media/foo.mp3');
+    expect(assetUrl('/media/foo.mp3', '/guiyang-music-zhongkao-review/')).toBe(
+      '/guiyang-music-zhongkao-review/media/foo.mp3'
+    );
+    expect(assetUrl('exam/bar.jpg', '/repo')).toBe('/repo/exam/bar.jpg');
+    expect(assetUrl('https://example.com/a.mp3', '/repo/')).toBe('https://example.com/a.mp3');
   });
 });

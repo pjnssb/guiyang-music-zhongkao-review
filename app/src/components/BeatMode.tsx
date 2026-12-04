@@ -21,6 +21,7 @@ import {
   Activity,
 } from 'lucide-react';
 import { BEAT_METAS, BEAT_META_MAP, BEAT_TRACKS, BeatTrack, BeatType } from '../data/beats';
+import { assetUrl } from '../utils/assetUrl';
 import { shuffleArray } from '../utils/quizEngine';
 import {
   BeatProgressStats,
@@ -346,7 +347,7 @@ export const BeatMode: React.FC = () => {
       return;
     }
     setGuidePlayingId(track.id);
-    el.src = track.audioUrl;
+    el.src = assetUrl(track.audioUrl);
     el.currentTime = 0;
     el.play()
       .then(() => setGuideIsPlaying(true))
@@ -522,7 +523,7 @@ export const BeatMode: React.FC = () => {
             <div className="beat-stage-card">
               <audio
                 ref={audioRef}
-                src={currentTrack.audioUrl}
+                src={assetUrl(currentTrack.audioUrl)}
                 onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
                 onEnded={() => setIsPlaying(false)}
@@ -911,7 +912,7 @@ export const BeatMode: React.FC = () => {
               </button>
             </div>
             <div className="modal-img-wrap">
-              <img src={lightbox.image} alt={lightbox.title} />
+              <img src={assetUrl(lightbox.image)} alt={lightbox.title} />
             </div>
           </div>
         </div>
