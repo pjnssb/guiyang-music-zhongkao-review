@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { INSTRUMENTS, TRACKS } from '../data/catalog';
 import { BEAT_METAS, BEAT_TRACKS } from '../data/beats';
+import { CONFUSABLE_PAIRS, ENSEMBLE_GROUP_SAMPLES, SW_BY_ID, SW_INSTRUMENTS } from '../data/stringsVsWinds';
 import { QUESTIONS } from '../data/questions';
 import { computeGrade, generateGuiyangMockExam, generateSchoolMockExam, prepareQuestion } from './quizEngine';
 
@@ -69,6 +70,27 @@ describe('Media & Asset Integrity', () => {
     }
     for (const meta of BEAT_METAS) {
       expect(coveredBeats.has(meta.id)).toBe(true);
+    }
+  });
+
+  it('all strings vs winds assets and confusable pairs exist', () => {
+    expect(SW_INSTRUMENTS.length).toBe(25);
+    for (const inst of SW_INSTRUMENTS) {
+      expect(fs.existsSync(path.join(publicDir, inst.image))).toBe(true);
+      expect(fs.existsSync(path.join(publicDir, inst.audioUrl))).toBe(true);
+      if (inst.pieceAudioUrl) {
+        expect(fs.existsSync(path.join(publicDir, inst.pieceAudioUrl))).toBe(true);
+      }
+      for (const cid of inst.confusableWith) {
+        expect(SW_BY_ID[cid]).toBeDefined();
+      }
+    }
+    for (const pair of CONFUSABLE_PAIRS) {
+      expect(SW_BY_ID[pair.leftId]?.broad).toBe('string');
+      expect(SW_BY_ID[pair.rightId]?.broad).toBe('wind');
+    }
+    for (const grp of ENSEMBLE_GROUP_SAMPLES) {
+      expect(fs.existsSync(path.join(publicDir, grp.audioUrl))).toBe(true);
     }
   });
 });
